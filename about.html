@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Hidden Gems AI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Specific styles for the About Page */
+        #about-hero {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        #about-hero h1 {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .section-mission, .section-team {
+            padding: 80px 20px;
+            text-align: center;
+        }
+        .section-mission {
+            background-color: var(--card-bg);
+        }
+        .section-mission h2, .section-team h2 {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 40px;
+        }
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        .team-member {
+            width: 250px;
+            background: #fff;
+            padding: 20px;
+            border-radius: var(--border-radius-base);
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+        }
+        .team-member img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 4px solid var(--accent-color);
+        }
+        .team-member h3 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">Hidden Gems AI</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="planner.html">Plan Trip</a></li>
+                <li><a href="about.html" class="active">About</a></li> 
+                <li><a href="login.html" class="btn primary-btn">Login</a></li>
+            </ul>
+        </nav>
+        <button id="toggle-menu" class="icon-btn">☰</button>
+    </header>
+
+    <main>
+        <section id="about-hero">
+            <div class="content-wrapper">
+                <h1>Our Mission: Discover the Undiscovered</h1>
+                <p>We believe the best experiences lie just off the beaten path. Hidden Gems AI uses cutting-edge technology to connect you with authentic local culture.</p>
+            </div>
+        </section>
+
+        <section class="section-mission content-wrapper">
+            <h2>The Hidden Gems Story</h2>
+            <p style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                Founded by a team of travel enthusiasts and data scientists, Hidden Gems AI was born out of frustration with overly touristy recommendations. We leverage **local sentiment data**, **real-time event feeds**, and **expert-vetted guides** to deliver personalized, unique itineraries that big travel sites often miss. Our goal is to make every trip feel less like a checklist and more like a true local adventure.
+            </p>
+        </section>
+
+        <section class="section-team content-wrapper" style="background-color: var(--background-light);">
+            <h2>Meet the Founders</h2>
+            <div class="team-grid">
+                
+                <div class="team-member">
+                    
+                    <h3>Guru Mahesh Kandukuri</h3>
+                    <p>CEO & Lead AI Architect</p>
+                    <small>Expert in NLP and local sentiment analysis.</small>
+                </div>
+
+                <div class="team-member">
+                    
+                    <h3> Bhargav Rayapu Reddy</h3>
+                    <p>Chief Product Officer</p>
+                    <small>Focuses on user experience and guide partnerships.</small>
+                </div>
+                   <div class="team-member">
+                    
+                    <h3> Hema Sree Mavuru</h3>
+                    <p> Chief Marketing Officer </p>
+                    <small>Focuses on user experience and guide partnerships.</small>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+    </footer>
+
+    <button id="orbitto-toggle-btn" class="chat-toggle-btn"><span class="chat-icon">💬</span> Ask Orbitto</button>
+    <div id="orbitto-chat-window" class="chat-window hidden">
+        <div class="chat-header">
+            <h3>Orbitto - Your Local Guide AI</h3>
+            <button id="close-chat-btn" class="close-btn">×</button>
+        </div>
+        <div class="chat-body" id="chat-body">
+            <p class="chat-message bot-message">Hello! I am Orbitto, ready to help you plan your itinerary or connect with a local. What can I do for you?</p>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Type your request here...">
+            <button id="chat-send-btn" class="btn primary-btn">Send</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

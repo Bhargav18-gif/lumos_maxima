@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Trip - Hidden Gems AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<header>
+    <div class="logo">Hidden Gems AI</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planner.html">Plan Trip</a></li> 
+            <li><a href="about.html">About</a></li> 
+            <li><a href="login.html" class="btn primary-btn">Login</a></li>
+        </ul>
+    </nav>
+    <button id="toggle-menu" class="icon-btn">☰</button>
+</header>
+
+<main>
+    <!-- Hero section -->
+    <section class="content-wrapper">
+        <h1>Plan Your Next Adventure</h1>
+        <p>
+            Tell Orbitto where you're going, when, and what vibe you want.
+            We’ll keep your itineraries tidy and ready to use in chat.
+        </p>
+    </section>
+
+    <!-- Trip planner layout -->
+    <section class="content-wrapper trip-planner-layout">
+        <!-- Left: Form -->
+        <div class="trip-form-card">
+            <h2>Create a Trip Plan</h2>
+            <p id="planner-status" style="font-size: 0.9em; margin-bottom: 10px;"></p>
+
+            <form id="trip-form" class="trip-form">
+                <div class="input-group">
+                    <label for="trip-destination">Destination</label>
+                    <input type="text" id="trip-destination" placeholder="e.g., Varanasi, Goa, Kyoto" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="trip-dates">Trip Dates</label>
+                    <input type="text" id="trip-dates" placeholder="e.g., 20 Dec - 25 Dec" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="trip-mood">Mood / Theme</label>
+                    <input type="text" id="trip-mood" placeholder="e.g., spiritual, foodie, solo chill">
+                </div>
+
+                <div class="input-group">
+                    <label for="trip-budget">Approx Budget</label>
+                    <input type="text" id="trip-budget" placeholder="e.g., ₹10,000, under $500">
+                </div>
+
+                <div class="input-group">
+                    <label for="trip-notes">Special Notes</label>
+                    <input type="text" id="trip-notes" placeholder="e.g., hidden ghats, sunrise spots, vegan food">
+                </div>
+
+                <button type="submit" class="btn primary-btn full-width-btn">
+                    Save Trip Plan
+                </button>
+            </form>
+        </div>
+
+        <!-- Right: Saved trips -->
+        <div class="trip-list-card">
+            <h2>Your Saved Itineraries</h2>
+            <p id="no-trips-text" style="font-size: 0.9em; margin-bottom: 10px;">
+                No trips yet. Start by creating your first plan on the left!
+            </p>
+
+            <div id="itinerary-list" class="grid-layout">
+                <!-- Trip cards injected by JS -->
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+</footer>
+
+<!-- Firebase Auth + app init (reuse from other pages) -->
+<script type="module" src="firebase-auth.js"></script>
+
+<!-- Planner logic (Firestore integration) -->
+<script type="module" src="planner.js"></script>
+
+<!-- Your existing global UI JS -->
+<script src="script.js"></script>
+</body>
+</html>

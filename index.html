@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hidden Gems AI – Local Discovery & Trip Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+</head>
+<body>
+<header>
+    <div class="logo">Hidden Gems AI</div>
+    
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planner.html">Plan Trip</a></li> 
+            <li><a href="guides.html">Find Guides</a></li> 
+            <li><a href="about.html">About</a></li> 
+            <li><a href="login.html" class="btn primary-btn">Login</a></li>
+        </ul>
+    </nav>
+    
+    <button id="toggle-menu" class="icon-btn">☰</button>
+</header>
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero content-wrapper">
+        <div class="hero-text">
+            <h1>Discover Hidden Gems, Not Tourist Traps.</h1>
+            <p>
+                Let <strong>Orbitto</strong>, your AI local guide, uncover secret spots,
+                mood-based experiences, and personalized routes in any city.
+            </p>
+            <div class="hero-actions">
+                <a href="planner.html" class="btn primary-btn">Plan a Trip</a>
+                <a href="#discovery-section" class="btn secondary-btn">Start Exploring</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <span class="stat-number">+250</span>
+                    <span class="stat-label">Hidden spots mapped</span>
+                </div>
+                <div>
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">AI travel companion</span>
+                </div>
+                <div>
+                    <span class="stat-number">Mood-based</span>
+                    <span class="stat-label">Recommendations</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-card">
+                <h3>Today’s Vibe</h3>
+                <p>“Solo, chill, riverside cafes, and late-night walks.”</p>
+                <ul class="hero-tags">
+                    <li>Hidden Cafes</li>
+                    <li>Riverside Spots</li>
+                    <li>Night Walks</li>
+                </ul>
+            </div>
+            <div class="hero-card secondary">
+                <h3>Smart Itinerary</h3>
+                <p>Orbitto can stitch all your favorite spots into a smart day plan.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DISCOVERY + FILTERS -->
+    <section id="discovery-section" class="content-wrapper discovery-section">
+        <div id="discovery-input" class="discovery-box">
+            <h2>What are you in the mood for?</h2>
+            <p class="discovery-subtitle">
+                Type anything: <em>“spiritual ghats”, “midnight street food”, “sunrise viewpoints”</em>
+            </p>
+
+            <div class="discovery-input-row">
+                <input
+                    type="text"
+                    id="interest-search"
+                    placeholder="Try: 'hidden art alleys in Varanasi'">
+                <button id="search-btn" class="btn primary-btn">Discover</button>
+            </div>
+        </div>
+
+        <div id="filter-controls" class="filters-box">
+            <h3>Refine your discoveries</h3>
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label for="filter-mood">Experience Type</label>
+                    <select id="filter-mood">
+                        <option value="all">All Experiences</option>
+                        <option value="culinary">Culinary</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="cultural">Cultural</option>
+                    </select>
+                </div>
+                <div class="filter-group toggle-switch">
+                    <input type="checkbox" id="realtime-events">
+                    <label for="realtime-events">Show live events</label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS: MAP + LIST -->
+    <section id="results-container" class="content-wrapper results-section">
+    <div class="results-header">
+        <h2>Suggested Local Experiences</h2>
+        <p>Curated using your preferences and Orbitto’s local discovery engine.</p>
+    </div>
+
+    <div class="results-grid">
+        <!-- Insights / fun summary instead of map -->
+        <div class="insights-card">
+            <h3>Orbitto’s Local Snapshot</h3>
+            <p>
+                Based on your current mood filters, here’s the kind of hidden gems
+                Orbitto is surfacing for you:
+            </p>
+            <ul class="insights-list">
+                <li>🍜 <strong>Foodie vibes</strong> – lane-side chaat, family cafés, and chai corners.</li>
+                <li>🌅 <strong>Golden-hour spots</strong> – sunrise ghats, rooftops, and river views.</li>
+                <li>🕯️ <strong>Spiritual hideaways</strong> – quieter temples and aarti viewpoints.</li>
+                <li>🌃 <strong>Late-night energy</strong> – safe, lively pockets after 9 PM.</li>
+            </ul>
+            <p class="insights-footer">
+                Play with the mood search and filters above. Orbitto will reshape these
+                picks to match your vibe.
+            </p>
+        </div>
+
+        <!-- Dynamic experience list -->
+        <div id="experience-list" class="grid-layout">
+            <!-- Cards injected by app.js -->
+        </div>
+    </div>
+</section>
+
+
+
+    <!-- HOW IT WORKS -->
+    <section class="content-wrapper how-it-works">
+        <h2>How Hidden Gems AI Works</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <span class="step-number">01</span>
+                <h3>Tell Orbitto your vibe</h3>
+                <p>Are you feeling spiritual, foodie, romantic, or just lost? Orbitto starts from your mood, not just a location.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-number">02</span>
+                <h3>Discover secret spots</h3>
+                <p>Get suggestions for alleys, rooftops, cafes, ghats, and local favorites that rarely appear on generic guides.</p>
+            </div>
+            <div class="step-card">
+                <span class="step-number">03</span>
+                <h3>Turn it into a trip</h3>
+                <p>Use the trip planner to save spots, build itineraries, and even connect with local guides.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE HIDDEN GEMS AI -->
+    <section class="content-wrapper why-choose-section">
+        <h2 class="section-title">Why Choose <span>Hidden Gems AI?</span></h2>
+        <p class="section-subtitle">
+            More than just a map. Orbitto blends AI, local knowledge, and smart planning
+            to give you travel that actually feels personal.
+        </p>
+
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">🌍</div>
+                <h3>AI-Powered Local Discovery</h3>
+                <p>
+                    Uncover hidden gems and authentic experiences tailored to your mood,
+                    not just generic tourist spots.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🧭</div>
+                <h3>Connect with Local Guides</h3>
+                <p>
+                    Browse curated local guides, see their vibe, and book directly for
+                    walks, food tours, or deep-dive city explorations.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🧩</div>
+                <h3>Personalized Itineraries</h3>
+                <p>
+                    Turn saved spots into smart day plans with our trip planner —
+                    optimized around time, energy, and your style of travel.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">📅</div>
+                <h3>Real-Time Event Focus</h3>
+                <p>
+                    Use the “Show live events” toggle to focus your search on festivals,
+                    gatherings, and time-sensitive experiences.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🤖</div>
+                <h3>Live AI Companion</h3>
+                <p>
+                    Chat with Orbitto any time for recommendations, tweaks to your plan,
+                    or just some company while you explore.
+                </p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🌱</div>
+                <h3>Sustainable Travel Hints</h3>
+                <p>
+                    Get suggestions that favour walkable routes, local businesses, and
+                    low-impact experiences as you build your trip.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TRIP CONNECTION CTA -->
+    <section id="connection-itinerary" class="content-wrapper connection-section">
+        <div class="connection-inner">
+            <div>
+                <h2>Ready to turn ideas into a real itinerary?</h2>
+                <p>
+                    Save your favorite discoveries, structure your day, and optionally connect with a local guide
+                    who knows all the shortcuts and chai spots.
+                </p>
+            </div>
+            <div class="connection-actions">
+                <a href="planner.html" class="btn primary-btn">Build Personalized Itinerary</a>
+                <a href="payment.html?service=guide" id="book-guide-btn" class="btn secondary-btn">
+                    Book a Local Guide
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+</footer>
+
+<!-- Orbitto Chat Widget -->
+<button id="orbitto-toggle-btn" class="chat-toggle-btn">
+    <span class="chat-icon">💬</span> Ask Orbitto
+</button>
+
+<div id="orbitto-chat-window" class="chat-window hidden">
+    <div class="chat-header">
+        <h3>Orbitto - Your Local Guide AI</h3>
+        <button id="close-chat-btn" class="close-btn">×</button>
+    </div>
+    <div class="chat-body" id="chat-body">
+        <p class="chat-message bot-message">
+            Hello! I am Orbitto, ready to help you plan your itinerary or connect with a local.
+            What can I do for you?
+        </p>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Type your request here...">
+        <button id="chat-send-btn" class="btn primary-btn">Send</button>
+    </div>
+</div>
+
+
+<!-- Leaflet JS for map -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+
+
+<!-- Firebase Auth (shared across pages) -->
+<script type="module" src="firebase-auth.js"></script>
+
+<!-- Map + discovery logic -->
+<script src="app.js"></script>
+
+<!-- General UI + chat -->
+<script src="script.js"></script>
+</body>
+ </html>

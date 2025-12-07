@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Guides – Hidden Gems AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">Hidden Gems AI</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planner.html">Plan Trip</a></li> 
+            <li><a href="guides.html">Find Guides</a></li> 
+            <li><a href="about.html">About</a></li> 
+            <li><a href="login.html" class="btn primary-btn">Login</a></li>
+        </ul>
+    </nav>
+    <button id="toggle-menu" class="icon-btn">☰</button>
+</header>
+
+<main>
+    <section class="content-wrapper" style="padding-top: 40px;">
+        <h1>Local Guides for Your Next Exploration</h1>
+        <p style="max-width: 620px; margin-top: 6px;">
+            These are hand-picked guides who specialize in hidden alleys, sunrise points, food walks,
+            and local culture. Filter by city and pick someone whose vibe matches yours.
+        </p>
+
+        <!-- Filter bar -->
+        <div style="margin-top: 20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <input
+                type="text"
+                id="guide-city-filter"
+                placeholder="Filter by city (e.g., Varanasi, Goa)"
+                style="flex:1; min-width:220px; padding:10px 12px; border-radius:12px; border:1px solid rgba(148,163,184,0.7);"
+            >
+            <button class="btn primary-btn" id="guide-filter-btn">Search Guides</button>
+        </div>
+    </section>
+
+    <section class="content-wrapper" style="padding-top: 20px; padding-bottom: 60px;">
+        <h2>Available Guides</h2>
+        <div id="guides-list" class="grid-layout" style="margin-top: 18px;">
+            <!-- Guide cards will be static for now, enhanced by JS -->
+            
+            <div class="experience-card guide-card" data-city="Varanasi" data-guide-id="g1">
+                <h3>Arjun Sharma</h3>
+                <p>Specializes in old-city walks, ghats, and spiritual experiences. Knows hidden rooftops and tea corners.</p>
+                <p><strong>City:</strong> Varanasi</p>
+                <p><strong>Languages:</strong> Hindi, English</p>
+                <p><strong>Rating:</strong> ★ 4.8</p>
+                <div style="margin-top: 10px; display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="payment.html?service=guide&guideId=g1" class="btn primary-btn">Book this guide</a>
+                    <button class="btn secondary-btn guide-chat-btn" data-guide-name="Arjun Sharma">
+                        Ask Orbitto if Arjun fits me
+                    </button>
+                </div>
+            </div>
+
+            <div class="experience-card guide-card" data-city="Varanasi" data-guide-id="g2">
+                <h3>Neha Verma</h3>
+                <p>Loves food walks, hidden chai spots, and safe solo traveler experiences. Night aarti expert.</p>
+                <p><strong>City:</strong> Varanasi</p>
+                <p><strong>Languages:</strong> Hindi, English, Bhojpuri</p>
+                <p><strong>Rating:</strong> ★ 4.9</p>
+                <div style="margin-top: 10px; display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="payment.html?service=guide&guideId=g2" class="btn primary-btn">Book this guide</a>
+                    <button class="btn secondary-btn guide-chat-btn" data-guide-name="Neha Verma">
+                        Ask Orbitto if Neha fits me
+                    </button>
+                </div>
+            </div>
+
+            <div class="experience-card guide-card" data-city="Goa" data-guide-id="g3">
+                <h3>Rohan D’Souza</h3>
+                <p>Beach sunsets, secret coves, and café hopping. Great for chill, romantic, or photography-heavy trips.</p>
+                <p><strong>City:</strong> Goa</p>
+                <p><strong>Languages:</strong> English, Konkani, Hindi</p>
+                <p><strong>Rating:</strong> ★ 4.7</p>
+                <div style="margin-top: 10px; display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="payment.html?service=guide&guideId=g3" class="btn primary-btn">Book this guide</a>
+                    <button class="btn secondary-btn guide-chat-btn" data-guide-name="Rohan D’Souza">
+                        Ask Orbitto if Rohan fits me
+                    </button>
+                </div>
+            </div>
+
+            <div class="experience-card guide-card" data-city="Delhi" data-guide-id="g4">
+                <h3>Sana Khan</h3>
+                <p>Old Delhi food trails, markets, and history walks. Knows silent pockets in a loud city.</p>
+                <p><strong>City:</strong> Delhi</p>
+                <p><strong>Languages:</strong> Hindi, English, Urdu</p>
+                <p><strong>Rating:</strong> ★ 4.6</p>
+                <div style="margin-top: 10px; display:flex; gap:8px; flex-wrap:wrap;">
+                    <a href="payment.html?service=guide&guideId=g4" class="btn primary-btn">Book this guide</a>
+                    <button class="btn secondary-btn guide-chat-btn" data-guide-name="Sana Khan">
+                        Ask Orbitto if Sana fits me
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+</footer>
+
+<!-- Orbitto Chat Widget (reuse same HTML so chat works here too) -->
+<button id="orbitto-toggle-btn" class="chat-toggle-btn">
+    <span class="chat-icon">💬</span> Ask Orbitto
+</button>
+
+<div id="orbitto-chat-window" class="chat-window hidden">
+    <div class="chat-header">
+        <h3>Orbitto - Your Local Guide AI</h3>
+        <button id="close-chat-btn" class="close-btn">×</button>
+    </div>
+    <div class="chat-body" id="chat-body">
+        <p class="chat-message bot-message">
+            Looking for a guide? Tell me your destination, mood, and budget. I can help you pick someone from the list.
+        </p>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Ask about guides or trips...">
+        <button id="chat-send-btn" class="btn primary-btn">Send</button>
+    </div>
+</div>
+
+<!-- Firebase Auth (for navbar login/logout) -->
+<script type="module" src="firebase-auth.js"></script>
+
+<!-- General UI + chat + guide filter logic -->
+<script src="script.js"></script>
+<script src="guides.js"></script>
+</body>
+</html>

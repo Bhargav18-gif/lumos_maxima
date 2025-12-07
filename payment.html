@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Booking | AI Local Discoveries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Hidden Gems AI</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="planner.html">Plan Trip</a></li>
+                <li><a href="#about">About</a></li> 
+                <li><a href="login.html" class="btn primary-btn">Login</a></li>
+            </ul>
+        </nav>
+        <button id="toggle-menu" class="icon-btn">☰</button>
+    </header>
+
+    <main>
+        <section id="payment-section" class="content-wrapper">
+            <h2>Book Your Local Guide</h2>
+            <p>You are one step away from connecting with a local expert to enhance your journey. All prices are displayed in **Indian Rupees (₹)**.</p>
+
+            <div class="booking-summary">
+                
+                <div class="guide-selection-card">
+                    <h3>Your Selected Guide: Alex K.</h3>
+                    <div class="guide-profile">
+                        
+                        <div class="guide-details">
+                            <h3>Alex K.</h3>
+                            <p>5-Star Rated | Specializes in Culinary & Culture</p>
+                            <p>Rate: **₹600 / hour** (4-hour minimum)</p>
+                        </div>
+                    </div>
+                    
+                    <label for="booking-date">Date & Time</label>
+                    <input type="date" id="booking-date" value="2025-12-20">
+                    <input type="time" id="booking-time" value="10:00">
+                    
+                    <label for="hours">Duration (Hours)</label>
+                    <input type="number" id="hours" min="4" max="10" value="4">
+                    
+                    <label for="notes">Notes for Guide</label>
+                    <textarea id="notes" rows="3" placeholder="Dietary restrictions, specific interests, meeting point."></textarea>
+                </div>
+                
+                <div class="payment-form-card">
+                    <h3>Finalize Payment</h3>
+                    
+                    <div class="price-summary">
+                        <p>Guide Fee (4 hrs @ ₹600): <span>₹2,400.00</span></p>
+                        <p>Service Charge (10%): <span>₹240.00</span></p>
+                        <hr>
+                        <p><strong>Total Due:</strong> <strong>₹2,640.00</strong></p>
+                    </div>
+
+                    <form>
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" required>
+
+                        <label for="expiry">Expiry / CVC</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="expiry" placeholder="MM/YY" style="flex: 2;" required>
+                            <input type="text" id="cvc" placeholder="CVC" style="flex: 1;" required>
+                        </div>
+                        
+                        <button type="submit" class="btn primary-btn" style="width: 100%;">Confirm & Pay ₹2,640.00</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+    </footer>
+    
+    <script src="script.js"></script>
+</body>
+</html>

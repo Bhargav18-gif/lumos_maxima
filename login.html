@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Travel App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>Login</h2>
+
+            <div id="auth-message" style="margin-bottom:10px; font-size:0.9em;"></div>
+
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+
+                <button type="submit" class="full-width-btn primary-btn">
+                    Login
+                </button>
+            </form>
+
+            <p class="auth-link-text">
+                Don’t have an account?
+                <a href="signup.html">Create one</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs (from CDN) -->
+    <script type="module" src="firebase-auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
