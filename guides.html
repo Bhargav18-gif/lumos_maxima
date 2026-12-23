@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Guides – Hidden Gems AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">Hidden Gems AI</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planner.html">Plan Trip</a></li>
+            <li><a href="guides.html" class="active">Find Guides</a></li>
+            <li><a href="bookings.html">My Bookings</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html" class="btn primary-btn">Login</a></li>
+        </ul>
+    </nav>
+    <button id="toggle-menu" class="icon-btn" aria-label="Toggle navigation menu">☰</button>
+</header>
+
+<main>
+    <section class="content-wrapper" style="padding-top: 40px;">
+        <h1>Local Guides for Your Next Exploration</h1>
+        <p style="max-width: 680px; margin-top: 6px;">
+            Hand-picked guides specializing in hidden alleys, sunrise points, food walks,
+            and local culture. Filter by city, language, rating, or hourly rate and check traveler reviews.
+        </p>
+
+        <!-- Multi-facet filter bar -->
+        <div class="guides-filter-panel">
+            <div class="guides-search-row">
+                <input
+                    type="text"
+                    id="guide-city-filter"
+                    placeholder="Search city, guide, or specialty (e.g., Varanasi, food, Goa)"
+                >
+                <button class="btn primary-btn" id="guide-filter-btn">Search Guides</button>
+                <button class="btn secondary-btn" id="guide-reset-btn" type="button">Reset</button>
+            </div>
+
+            <div class="guides-facets-row">
+                <div class="filter-group">
+                    <label for="guide-language-filter">Language</label>
+                    <select id="guide-language-filter">
+                        <option value="all">All Languages</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="guide-rate-filter">Max Hourly Rate</label>
+                    <select id="guide-rate-filter">
+                        <option value="all">Any Price</option>
+                        <option value="600">Up to ₹600/hr</option>
+                        <option value="650">Up to ₹650/hr</option>
+                        <option value="700">Up to ₹700/hr</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="guide-rating-filter">Minimum Rating</label>
+                    <select id="guide-rating-filter">
+                        <option value="all">Any Rating</option>
+                        <option value="4.7">4.7★ and up</option>
+                        <option value="4.8">4.8★ and up</option>
+                        <option value="4.9">4.9★ and up</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="guide-sort">Sort By</label>
+                    <select id="guide-sort">
+                        <option value="recommended">Recommended</option>
+                        <option value="rating-desc">Highest Rated</option>
+                        <option value="rate-asc">Lowest Rate</option>
+                        <option value="rate-desc">Highest Rate</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-wrapper" style="padding-top: 20px; padding-bottom: 60px;">
+        <div class="guides-section-header">
+            <h2>Available Guides</h2>
+            <span id="guides-count" class="guides-count-label"></span>
+        </div>
+        <div id="guides-list" class="grid-layout" style="margin-top: 18px;">
+            <!-- Guide cards injected dynamically from guides-data.js -->
+        </div>
+    </section>
+</main>
+
+<!-- Guide Details & Reviews Modal -->
+<div id="guide-details-modal" class="guide-modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" aria-hidden="true">
+    <div class="guide-modal-content">
+        <button id="guide-modal-close" class="guide-modal-close" type="button" aria-label="Close guide details">×</button>
+        <div id="guide-modal-body"></div>
+    </div>
+</div>
+
+<footer>
+    <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+</footer>
+
+<!-- Orbitto Chat Widget -->
+<button id="orbitto-toggle-btn" class="chat-toggle-btn">
+    <span class="chat-icon">💬</span> Ask Orbitto
+</button>
+
+<div id="orbitto-chat-window" class="chat-window hidden">
+    <div class="chat-header">
+        <h3>Orbitto - Your Local Guide AI</h3>
+        <button id="close-chat-btn" class="close-btn" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-body" id="chat-body">
+        <p class="chat-message bot-message">
+            Looking for a guide? Tell me your destination, mood, and budget. I can help you pick someone from the list.
+        </p>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Ask about guides or trips...">
+        <button id="chat-send-btn" class="btn primary-btn">Send</button>
+    </div>
+</div>
+
+<!-- Firebase Auth (for navbar login/logout) -->
+<script type="module" src="firebase-auth.js"></script>
+
+<!-- General UI + chat + guide filter logic -->
+<script src="script.js"></script>
+<script type="module" src="guides.js"></script>
+</body>
+</html>

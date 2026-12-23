@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Hidden Gems AI</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+<header>
+    <div class="logo">Hidden Gems AI</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planner.html">Plan Trip</a></li> 
+            <li><a href="guides.html">Find Guides</a></li> 
+            <li><a href="bookings.html">My Bookings</a></li> 
+            <li><a href="about.html">About</a></li> 
+            <li><a href="login.html" class="btn primary-btn">Login</a></li>
+        </ul>
+    </nav>
+    <button id="toggle-menu" class="icon-btn">☰</button>
+</header>
+
+<main>
+    <div class="auth-container">
+        <div class="auth-box">
+            <h2>Create Your Travel Profile</h2>
+
+            <!-- Message area used by JS -->
+            <div id="auth-message" style="margin-bottom:10px; font-size:0.9em;"></div>
+
+            <form id="signup-form">
+                <div class="input-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+
+                <button type="submit" class="full-width-btn btn primary-btn">
+                    Sign Up
+                </button>
+            </form>
+
+            <p class="auth-link-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+</footer>
+
+<!-- Firebase + Auth logic MUST be a module -->
+<script type="module" src="firebase-auth.js"></script>
+
+<!-- Optional: your other UI JS -->
+<script src="script.js"></script>
+</body>
+</html>

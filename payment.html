@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment & Booking | Hidden Gems AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">Hidden Gems AI</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="planner.html">Plan Trip</a></li>
+                <li><a href="guides.html">Find Guides</a></li>
+                <li><a href="bookings.html">My Bookings</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="login.html" class="btn primary-btn">Login</a></li>
+            </ul>
+        </nav>
+        <button id="toggle-menu" class="icon-btn" aria-label="Toggle navigation menu">☰</button>
+    </header>
+
+    <main>
+        <section id="payment-section" class="content-wrapper">
+            <div class="payment-header">
+                <h2>Book Your Local Guide</h2>
+                <p>You are one step away from connecting with a local expert to enhance your journey. All prices are displayed in <strong>Indian Rupees (₹)</strong>.</p>
+                <p id="booking-storage-note" class="booking-storage-note">Prototype checkout — no real card is charged.</p>
+            </div>
+
+            <div class="booking-summary">
+                <div class="guide-selection-card">
+                    <h3 id="selected-guide-heading">Your Selected Guide</h3>
+
+                    <label for="guide-select">Change Guide</label>
+                    <select id="guide-select" class="booking-select"></select>
+
+                    <div class="guide-profile" style="margin-top: 16px;">
+                        <div class="guide-details">
+                            <h3 id="selected-guide-name">Loading guide...</h3>
+                            <p id="selected-guide-summary"></p>
+                            <p id="selected-guide-rate"></p>
+                        </div>
+                    </div>
+
+                    <div class="booking-datetime-grid">
+                        <div>
+                            <label for="booking-date">Date</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+                        <div>
+                            <label for="booking-time">Start Time</label>
+                            <input type="time" id="booking-time" value="10:00" required>
+                        </div>
+                    </div>
+
+                    <label for="hours">Duration (Hours, 4–10)</label>
+                    <input type="number" id="hours" min="4" max="10" value="4">
+
+                    <label for="notes">Notes for Guide</label>
+                    <textarea id="notes" rows="3" placeholder="Dietary restrictions, specific interests, meeting point."></textarea>
+                </div>
+
+                <div class="payment-form-card">
+                    <h3>Finalize Booking</h3>
+                    <p class="prototype-checkout-badge">Prototype Checkout • No real charge</p>
+
+                    <div class="price-summary">
+                        <p><span id="guide-fee-label">Guide Fee (4 hrs @ ₹600):</span> <span id="guide-fee-amount">₹2,400.00</span></p>
+                        <p><span>Service Charge (10%):</span> <span id="service-fee-amount">₹240.00</span></p>
+                        <hr>
+                        <p><strong>Total Due:</strong> <strong id="total-due-amount">₹2,640.00</strong></p>
+                    </div>
+
+                    <div id="payment-error" class="payment-error hidden" role="alert"></div>
+
+                    <form id="payment-form" novalidate>
+                        <label for="card-number">Card Number (demo)</label>
+                        <input type="text" id="card-number" inputmode="numeric" placeholder="4111 1111 1111 1111" autocomplete="off" required>
+
+                        <label for="expiry">Expiry / CVC</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="expiry" inputmode="numeric" placeholder="MM/YY" style="flex: 2;" autocomplete="off" required>
+                            <input type="text" id="cvc" inputmode="numeric" placeholder="CVC" style="flex: 1;" autocomplete="off" required>
+                        </div>
+
+                        <button type="submit" id="pay-submit-btn" class="btn primary-btn" style="width: 100%;">Confirm & Pay ₹2,640.00</button>
+                    </form>
+
+                    <div id="booking-confirmation" class="booking-confirmation hidden" role="status"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+    </footer>
+
+    <script type="module" src="firebase-auth.js"></script>
+    <script type="module" src="payment.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

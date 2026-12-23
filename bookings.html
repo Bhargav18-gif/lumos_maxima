@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings – Hidden Gems AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="logo">Hidden Gems AI</div>
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="planner.html">Plan Trip</a></li>
+            <li><a href="guides.html">Find Guides</a></li>
+            <li><a href="bookings.html" class="active">My Bookings</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="login.html" class="btn primary-btn">Login</a></li>
+        </ul>
+    </nav>
+    <button id="toggle-menu" class="icon-btn" aria-label="Toggle navigation menu">☰</button>
+</header>
+
+<main>
+    <section class="content-wrapper bookings-section">
+        <div class="bookings-hero">
+            <div>
+                <h1>My Guide Bookings</h1>
+                <p id="bookings-status" class="bookings-status">Loading bookings...</p>
+            </div>
+            <a href="guides.html" class="btn primary-btn">Book Another Guide</a>
+        </div>
+
+        <div class="booking-filter-tabs" role="tablist" aria-label="Filter bookings by status">
+            <button type="button" class="booking-filter-btn active" data-filter="all">All</button>
+            <button type="button" class="booking-filter-btn" data-filter="confirmed">Confirmed</button>
+            <button type="button" class="booking-filter-btn" data-filter="cancelled">Cancelled</button>
+        </div>
+
+        <div id="bookings-empty" class="experience-card bookings-empty hidden">
+            <h3>No bookings found</h3>
+            <p>Pick a local guide for food walks, ghats, or hidden city trails to see your reservations here.</p>
+            <div style="margin-top: 14px;">
+                <a href="guides.html" class="btn primary-btn">Browse Local Guides</a>
+            </div>
+        </div>
+
+        <div id="bookings-list" class="grid-layout"></div>
+    </section>
+</main>
+
+<footer>
+    <p>AI-Powered Discovery Platform | Frontend Prototype</p>
+</footer>
+
+<!-- Orbitto Chat Widget -->
+<button id="orbitto-toggle-btn" class="chat-toggle-btn">
+    <span class="chat-icon">💬</span> Ask Orbitto
+</button>
+
+<div id="orbitto-chat-window" class="chat-window hidden">
+    <div class="chat-header">
+        <h3>Orbitto - Your Local Guide AI</h3>
+        <button id="close-chat-btn" class="close-btn" aria-label="Close chat">×</button>
+    </div>
+    <div class="chat-body" id="chat-body">
+        <p class="chat-message bot-message">
+            Have a question about an upcoming walk or want to switch your itinerary? Ask me anything!
+        </p>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Ask about your bookings...">
+        <button id="chat-send-btn" class="btn primary-btn">Send</button>
+    </div>
+</div>
+
+<script type="module" src="firebase-auth.js"></script>
+<script type="module" src="bookings.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

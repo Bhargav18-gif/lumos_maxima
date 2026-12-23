@@ -1,0 +1,174 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================
+    // AUTHENTICATION & AUTHORIZATION HELPERS
+    // =========================================================
+
+    function isSignedIn() {
+      return request.auth != null && request.auth.uid != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isNonEmptyString(value, maxLen) {
+      return value is string && value.size() > 0 && value.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validates ISO-8601 date string created by new Date().toISOString()
+    function isIsoTimestampString(value) {
+      return value is string
+        && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$');
+    }
+
+    // =========================================================
+    // SCHEMA VALIDATORS
+    // =========================================================
+
+    function isValidTrip(data) {
+      return data.keys().hasAll(['destination', 'dates', 'createdAt'])
+        && data.keys().hasOnly([
+          'destination', 'dates', 'mood', 'budget', 'notes', 'lat', 'lng', 'createdAt'
+        ])
+        && isNonEmptyString(data.destination, 120)
+        && isNonEmptyString(data.dates, 80)
+        && isOptionalString(data, 'mood', 100)
+        && isOptionalString(data, 'budget', 60)
+        && isOptionalString(data, 'notes', 500)
+        && (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90))
+        && (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180))
+        && isIsoTimestampString(data.createdAt);
+    }
+
+    function isValidNewBooking(data) {
+      return data.keys().hasAll([
+          'reference', 'guideId', 'guideName', 'city', 'hourlyRate',
+          'date', 'time', 'hours', 'notes',
+          'guideFee', 'serviceFee', 'total',
+          'cardLast4', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'reference', 'guideId', 'guideName', 'city', 'hourlyRate',
+          'date', 'time', 'hours', 'notes',
+          'guideFee', 'serviceFee', 'total',
+          'cardLast4', 'status', 'createdAt'
+        ])
+        && data.reference is string && data.reference.matches('^HG-[A-Z0-9]{6}$')
+        && isNonEmptyString(data.guideId, 32)
+        && isNonEmptyString(data.guideName, 100)
+        && isNonEmptyString(data.city, 80)
+        && data.hourlyRate is number && data.hourlyRate >= 100 && data.hourlyRate <= 50000
+        && data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.time is string && data.time.matches('^[0-9]{2}:[0-9]{2}$')
+        && data.hours is number && data.hours >= 4 && data.hours <= 10
+        && data.notes is string && data.notes.size() <= 500
+        // Never allow full card numbers — only last 4 digits
+        && data.cardLast4 is string && data.cardLast4.matches('^[0-9]{4}$')
+        // Server-side price integrity checks (prevents client total tampering)
+        && data.guideFee is number
+        && math.abs(data.guideFee - (data.hourlyRate * data.hours)) < 0.01
+        && data.serviceFee is number
+        && math.abs(data.serviceFee - (data.guideFee * 0.1)) < 0.01
+        && data.total is number
+        && math.abs(data.total - (data.guideFee + data.serviceFee)) < 0.01
+        // New bookings must start in Confirmed state
+        && data.status == 'Confirmed'
+        && isIsoTimestampString(data.createdAt);
+    }
+
+    function isValidBookingCancellation() {
+      let changedKeys = request.resource.data.diff(resource.data).affectedKeys();
+      return resource.data.status == 'Confirmed'
+        && request.resource.data.status == 'Cancelled'
+        && changedKeys.hasOnly(['status', 'cancelledAt'])
+        && isIsoTimestampString(request.resource.data.cancelledAt);
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['uid', 'event', 'resource', 'timestamp'])
+        && data.keys().hasOnly(['uid', 'event', 'resource', 'timestamp', 'metadata'])
+        && data.uid == request.auth.uid
+        && data.event in [
+          'trip_created', 'trip_updated', 'trip_deleted',
+          'booking_created', 'booking_cancelled',
+          'auth_login', 'auth_signup', 'auth_logout'
+        ]
+        && isNonEmptyString(data.resource, 160)
+        && isIsoTimestampString(data.timestamp)
+        && (!('metadata' in data) || data.metadata is map);
+    }
+
+    // =========================================================
+    // USER DATA (STRICT OWNER ISOLATION)
+    // =========================================================
+
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create, update: if isOwner(userId)
+        && request.resource.data.keys().hasOnly(['displayName', 'email', 'updatedAt'])
+        && isOptionalString(request.resource.data, 'displayName', 100)
+        && isOptionalString(request.resource.data, 'email', 160)
+        && (!('updatedAt' in request.resource.data) || isIsoTimestampString(request.resource.data.updatedAt));
+      allow delete: if false; // Account deletion handled via Auth/Admin SDK
+
+      // Saved trip plans (planner.js)
+      match /trips/{tripId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidTrip(request.resource.data);
+        allow update: if isOwner(userId)
+          && isValidTrip(request.resource.data)
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(userId);
+      }
+
+      // Guide bookings (payment.js, bookings.js)
+      // Immutable pricing/reference fields; users may only transition Confirmed -> Cancelled.
+      match /bookings/{bookingId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidNewBooking(request.resource.data);
+        allow update: if isOwner(userId) && isValidBookingCancellation();
+        allow delete: if false; // Retain booking history for auditing
+      }
+    }
+
+    // =========================================================
+    // PUBLIC CATALOG COLLECTIONS (READ-ONLY FOR CLIENTS)
+    // Managed strictly via Firebase Console / Admin SDK
+    // =========================================================
+
+    match /guides/{guideId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /experiences/{experienceId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // =========================================================
+    // MONITORING / AUDIT LOGS (APPEND-ONLY)
+    // Clients can log their own events; only admins can read/manage.
+    // =========================================================
+
+    match /audit_logs/{logId} {
+      allow create: if isSignedIn() && isValidAuditLog(request.resource.data);
+      allow read, update, delete: if false;
+    }
+
+    // =========================================================
+    // DEFAULT DENY
+    // =========================================================
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
